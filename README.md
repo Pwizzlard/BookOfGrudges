@@ -1,33 +1,62 @@
 # Book of Grudges
 
-A Dawi Book of Grudges for WoW Forever: a leather-bound book where you and your guild write down every wrong done to you, until the keeper strikes it out in red ink.
+A dwarven Book of Grudges for WoW Forever. Write down every wrong done to you and your guild, mark how deep the grudge runs, and strike it out in red ink once it is settled. Share the book with your guild through a secret key, and the addon reminds you of every grudge whenever the offender shows up in chat, in a tooltip or in the group finder.
 
-- **Grudges:** a searchable list sorted by severity (5 to 1), then name. Sort by name, newest or writer, and show all, open, settled, claimed or legendary grudges. Settled grudges sit in their own section under the open ones.
-- **Legendary Grudges:** tick Legendary when you write one and it gets a whole page, two to a spread, with page turning.
-- **Grudge Settlers:** who settled the most grudges, and the claims waiting to be struck out.
-- **Book Keeping:** your book's secret key, joining another book, or starting a new one.
+![The closed Book of Grudges](screenshots/cover.jpg)
 
-Anyone with the key can write grudges. Whoever settles one claims it; any other member then strikes it out in red ink, crediting the claimer. The settler or the keeper (whoever started the book) can restore a grudge; only the keeper can erase one.
+## The book
 
-## Sharing with your guild
+Open it with `/bog`, the dwarf-face button on the minimap, or the Book of Grudges tab in your guild window. Click the cover to open the book and the clasp to close it again.
 
-Each character starts with its own book. Open **Book Keeping**, show the key and give it to guildmates. They paste it under **Join a Book**. Only people holding the key can read the book. Members who were offline catch up the next time they log in with another member online. Only the book's creator (its keeper) can rename it.
+![The Grudges page with open and settled grudges](screenshots/grudges.jpg)
 
-Joining another book leaves yours. It stays saved under its key, so entering that key again brings it back.
+- **Grudges:** every grudge in the book, sorted by severity (5 down to 1), then by name. Search by name, writer or what they did; sort by severity, name, newest or writer; show all, open, settled, claimed or legendary grudges. Settled grudges move to their own section under the open ones.
+- **Write a Grudge:** name the one who wronged you, pick a severity from 1 to 5, and write what they did. Right-click a player (their portrait or their name in chat) and pick **Add Grudge** to start one with their name filled in, or type `/bog add Firstname Lastname`.
+- **Legendary Grudges:** tick Legendary when you write one and it ranks above every severity 5 grudge and gets a whole page of its own, two to a spread.
+
+![A legendary grudge and a settled one](screenshots/legendary.jpg)
+
+## Settling a grudge
+
+1. Whoever settles a grudge opens it and presses **Claim**.
+2. Any other member of the book then presses **Strike Out**. The grudge is struck through in red ink and the claimer gets the credit.
+3. The **Grudge Settlers** page ranks everyone by grudges settled and lists the claims waiting to be struck out.
+
+The settler or the book's keeper can restore a struck grudge; only the keeper can erase one.
+
+![The Grudge Settlers page](screenshots/settlers.jpg)
+
+## Sharing the book with your guild
+
+Every character starts with a book of its own, and you are its keeper. Open **Book Keeping**, show the secret key and give it to the guildmates you trust; they paste it under **Join a Book**. Anyone holding the key can read the book and write in it, and only the keeper can rename it. Members who were offline catch up the next time they log in while another member is online.
+
+Joining a different book leaves your current one. It stays saved under its key, so entering that key again brings it back.
+
+![The Book Keeping page](screenshots/keeping.jpg)
 
 ## Grudged
 
-Open grudges show up where you meet the offender, as `Grudged - <writer> - <severity>`:
+Open grudges follow the offender around as `Grudged - <writer> - <severity>`, or `Legendary`:
 
-- in front of their chat messages,
+- in front of their messages in your chat windows and in the Guild & Communities chat,
 - in their tooltip, with the start of the grudge,
-- on their group in the Group Finder list (ForeverLFG's browse list too).
+- next to their name in the guild member list,
+- on their group in the group finder (ForeverLFG's list too).
 
-Right-click a player (portrait or chat name) and pick **Add Grudge**, or type `/bog add Name`. `/bog` or the dwarf-face minimap button opens the book (drag the button to move it around the minimap).
+![Grudged tags in chat and on a player](screenshots/chat.jpg)
+
+Names are matched in full, first name and surname, so a grudge against one Bob never tags another.
+
+## Commands
+
+- `/bog` or `/bookofgrudges` opens or closes the book.
+- `/bog add Firstname Lastname` starts a new grudge against that player.
 
 ## Install
 
 Use [Forever Addon Manager](https://github.com/Pwizzlard/FAM-releases), or unzip the latest [release](https://github.com/Pwizzlard/BookOfGrudges/releases) into `World of Warcraft\_forever_\Interface\AddOns`, so you get `Interface\AddOns\BookOfGrudges\BookOfGrudges.toc`.
+
+The images above show the addon's pages filled with made-up grudges.
 
 ## Develop
 
