@@ -5,6 +5,7 @@
 ## Version: 1.0.2
 ## IconTexture: Interface\Icons\INV_Misc_Book_11
 ## X-Website: https://github.com/Pwizzlard/BookOfGrudges
+## X-Curse-Project-ID: 1856803
 ## X-Category: Guild
 ## X-License: MIT
 ## SavedVariables: BookOfGrudgesDB
