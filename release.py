@@ -12,11 +12,11 @@ with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
     for name in files:
         z.write(here / name, f"BookOfGrudges/{name}")
 meta = out / "release.json"
-meta.write_text(json.dumps({"releases": [{"name": "BookOfGrudges", "version": tag, "filename": zip_path.name, "nolib": False,
+meta.write_text(json.dumps({"releases": [{"name": "Dawi Book of Grudges", "version": tag, "filename": zip_path.name, "nolib": False,
                                           "metadata": [{"flavor": "forever", "interface": 16001}]}]}, indent=1))
-notes = sys.argv[1] if len(sys.argv) > 1 else f"Book of Grudges {version}"
+notes = sys.argv[1] if len(sys.argv) > 1 else f"Dawi Book of Grudges {version}"
 if subprocess.run(["gh", "release", "view", tag], capture_output=True).returncode == 0:
     subprocess.check_call(["gh", "release", "upload", tag, str(zip_path), str(meta), "--clobber"])
 else:
-    subprocess.check_call(["gh", "release", "create", tag, str(zip_path), str(meta), "--title", f"Book of Grudges {version}", "--notes", notes])
+    subprocess.check_call(["gh", "release", "create", tag, str(zip_path), str(meta), "--title", f"Dawi Book of Grudges {version}", "--notes", notes])
 print(tag, zip_path.name)

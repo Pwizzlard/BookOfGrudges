@@ -1,8 +1,8 @@
-# Book of Grudges
+# Dawi Book of Grudges
 
-A dwarven Book of Grudges for WoW Forever. Write down every wrong done to you and your guild, mark how deep the grudge runs, and strike it out in red ink once it is settled. Share the book with your guild through a secret key, and the addon reminds you of every grudge whenever the offender shows up in chat, in a tooltip or in the group finder.
+The Dawi Book of Grudges for WoW Forever. Write down every wrong done to you and your guild, mark how deep the grudge runs, and strike it out in red ink once it is settled. Share the book with your guild through a secret key, and the addon reminds you of every grudge whenever the offender shows up in chat, in a tooltip or in the group finder.
 
-![The closed Book of Grudges](screenshots/cover.jpg)
+![The closed Dawi Book of Grudges](screenshots/cover.jpg)
 
 ## The book
 
