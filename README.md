@@ -54,14 +54,6 @@ Names are matched in full, first name and surname, so a grudge against one Bob n
 
 ## Install
 
-Use [Forever Addon Manager](https://github.com/Pwizzlard/FAM-releases), or unzip the latest [release](https://github.com/Pwizzlard/BookOfGrudges/releases) into `World of Warcraft\_forever_\Interface\AddOns`, so you get `Interface\AddOns\BookOfGrudges\BookOfGrudges.toc`.
+Unzip the latest [release](https://github.com/Pwizzlard/BookOfGrudges/releases) into `World of Warcraft\_forever_\Interface\AddOns`, so you get `Interface\AddOns\BookOfGrudges\BookOfGrudges.toc`.
 
 The images above show the addon's pages filled with made-up grudges.
-
-## Develop
-
-- `python test_bookofgrudges.py` runs the self-check (needs `pip install lupa`).
-- `python make_art.py` rebuilds the textures in `Media` from `art/` (needs Pillow and numpy).
-- `python release.py "notes"` packages the version in the TOC and publishes a GitHub release.
-
-Inspired by the Book of Grudges in Total War: Warhammer III. The book's cover and pages are original artwork made for this addon (`art/`), cut into textures by `make_art.py`; the small ornaments are drawn by the same script. The dwarven lettering is [Norse](https://www.1001fonts.com/norse-font.html) Bold by Joël Carrouché, a freeware font (his licence is in `Media/Norse-License.txt`).
