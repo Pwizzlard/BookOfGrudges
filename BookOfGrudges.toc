@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Book of Grudges
+## Title: Dawi Book of Grudges
 ## Notes: A Dawi Book of Grudges for you and your guild, shared with a secret key.
 ## Author: Pwizzlard
 ## Version: 1.0.1
