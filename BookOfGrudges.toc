@@ -2,7 +2,7 @@
 ## Title: Dawi Book of Grudges
 ## Notes: A Dawi Book of Grudges for you and your guild, shared with a secret key.
 ## Author: Pwizzlard
-## Version: 1.0.2
+## Version: 1.0.3
 ## IconTexture: Interface\Icons\INV_Misc_Book_11
 ## X-Website: https://github.com/Pwizzlard/BookOfGrudges
 ## X-Curse-Project-ID: 1856803

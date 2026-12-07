@@ -709,9 +709,6 @@ local reveal = Chip(P4, "Show", 80, function(self)
   end
 end)
 reveal:SetPoint("LEFT", keyBox, "RIGHT", 10, 0)
-local keyNote = Text(P4, F.small, PW - 16)
-keyNote:SetPoint("TOPLEFT", LX + 8, -(TOP + 286))
-keyNote:SetText("Show the key, press Ctrl+C and give it to guildmates you trust. Anyone holding it can read this book and write in it.")
 
 local joinPlaque = Plaque(P4, "JOIN A BOOK", true)
 joinPlaque:SetPoint("TOP", art, "TOPLEFT", RX + PW / 2, -TOP)
