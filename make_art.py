@@ -78,9 +78,15 @@ def cutout(img, holes=False):
     rgb = img.convert("RGB")
     fill = rgb.copy()
     w, h = fill.size
-    for xy in ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)):
+    corners = ((0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1))
+    for xy in corners:
         ImageDraw.floodfill(fill, xy, (255, 0, 255), thresh=40)
-    bg = np.all(np.asarray(fill) == (255, 0, 255), axis=2)
+    bg = Image.fromarray(np.all(np.asarray(fill) == (255, 0, 255), axis=2).astype(np.uint8) * 255)
+    bg = bg.filter(ImageFilter.MinFilter(7)).filter(ImageFilter.MaxFilter(7))
+    for xy in corners:
+        if bg.getpixel(xy) == 255:
+            ImageDraw.floodfill(bg, xy, 128)
+    bg = np.asarray(bg) == 128
     if holes:
         bg |= np.asarray(rgb).max(axis=2) < 22
     rgb.putalpha(Image.fromarray(np.where(bg, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)))
