@@ -129,10 +129,15 @@ def inside():
     a[162:480, 262:372] = o[470:788, 262:372]
     t = np.linspace(0, 1, 16)[:, None, None]
     a[480:496, 262:372] = (o[788:804, 262:372] * (1 - t) + o[480:496, 262:372] * t).astype(np.uint8)
-    book = cutout(Image.fromarray(a))
     canvas = Image.new("RGBA", (2048, 1024))
-    canvas.paste(book, (0, 0))
-    canvas.save(out / "Book.png")
+    canvas.paste(cutout(Image.fromarray(a)), (0, 0))
+    full = np.asarray(canvas)
+    plain = full.copy()
+    for x in range(437, 1131):
+        plain[:56, x] = full[:56, 110 + (x - 110) % 327 if x < 783 else 1131 + (x - 783) % 318]
+    book = Image.fromarray(plain)
+    book.paste(Image.fromarray(full[:56, 437:1131]).resize((421, 34), Image.LANCZOS), (1627, 0))
+    book.save(out / "Book.png")
     tabs = [tab(src, b, p) for b, p in TABS]
     tabs.append(recolor(tabs[1], 85))
     atlas = Image.new("RGBA", (512, 1024))

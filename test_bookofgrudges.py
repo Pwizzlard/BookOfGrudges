@@ -35,6 +35,12 @@ S.Click = function(s) if s._scripts.OnClick then s._scripts.OnClick(s) end end
 S.GetStringHeight = function() return 14 end
 S.GetStringWidth = function() return 50 end
 S.GetWidth = function() return 100 end
+S.GetHeight = function() return 100 end
+S.IsVisible = function(s) return VISIBLE(s) end
+S.SetAlpha = function(s, v) s._alpha = v end
+S.HookScript = function(s, k, fn) local old = s._scripts[k] s._scripts[k] = function(...) if old then old(...) end return fn(...) end end
+S.SetVertexOffset = function(_, i, x, y) assert(i >= 1 and i <= 4 and x == x and y == y and math.abs(x) < 1e4 and math.abs(y) < 1e4) end
+UPPER_LEFT_VERTEX, LOWER_LEFT_VERTEX, UPPER_RIGHT_VERTEX, LOWER_RIGHT_VERTEX = 1, 2, 3, 4
 S.GetFrameLevel = function() return 1 end
 S.CreateTexture = function(s) return stub(s) end
 S.CreateFontString = function(s) return stub(s) end
@@ -46,6 +52,8 @@ S.CreateButton = function(_, label, fn) BUTTONS[label] = fn end
 function VISIBLE(s) while s do if s._shown == false then return false end s = s._parent end return true end
 function FIRE(e, ...) for _, f in ipairs(EVENTS[e] or {}) do f._scripts.OnEvent(f, e, ...) end end
 function RUN() local n = 0 while #TIMERS > 0 and n < 10000 do table.remove(TIMERS, 1)() n = n + 1 end end
+function ANIM() local n = 0 for _, s in ipairs(ALL) do if s._scripts.OnUpdate and s.dir then while VISIBLE(s) and n < 1000 do s._scripts.OnUpdate(s, .02) n = n + 1 end end end return n end
+function TIPPED(text) for _, s in ipairs(ALL) do if s._scripts.OnEnter and s._scripts.OnClick and VISIBLE(s) then GameTooltip._text = nil s._scripts.OnEnter(s) if GameTooltip._text == text then return s end end end end
 function CLICKALL()
   local errors, snapshot, clicked = {}, { unpack(ALL) }, 0
   for i = #snapshot, 1, -1 do
@@ -53,6 +61,8 @@ function CLICKALL()
     if s._scripts.OnClick and VISIBLE(s) and s._template ~= "UIPanelCloseButton" then
       clicked = clicked + 1
       local ok, err = xpcall(s._scripts.OnClick, debug.traceback, s)
+      if not ok then errors[#errors + 1] = err end
+      ok, err = xpcall(ANIM, debug.traceback)
       if not ok then errors[#errors + 1] = err end
     end
   end
@@ -236,13 +246,17 @@ C, c = client("Kazador Thunderhorn")
 shown = lambda: C.eval("BookOfGrudgesFrame:IsShown()")
 C.globals().BookOfGrudgesMinimapButton._scripts.OnClick(); assert shown(), "minimap click shows the closed book"
 C.globals().SlashCmdList.BOOKOFGRUDGES(""); assert shown(), "/bog opens a closed book instead of hiding it"
+assert C.eval("ANIM()") > 10 and C.eval("TIPPED('Close the Book') ~= nil"), "opening plays the page turn, then shows the open book"
+C.execute("TIPPED('Close the Book'):Click()")
+assert C.eval("ANIM()") > 10 and C.eval("TIPPED('Open the Book') ~= nil and TIPPED('Close the Book') == nil"), "the clasp plays it backwards to the cover"
+C.globals().SlashCmdList.BOOKOFGRUDGES("")
 C.globals().SlashCmdList.BOOKOFGRUDGES(""); assert not shown(), "/bog hides an open book"
 C.globals().SlashCmdList.BOOKOFGRUDGES("")
 C.globals().SlashCmdList.BOOKOFGRUDGES("")
 C.execute("BookOfGrudgesFrame:Hide()")
 C.globals().SlashCmdList.BOOKOFGRUDGES("")
 C.globals().SlashCmdList.BOOKOFGRUDGES(""); assert shown(), "closing with X leaves the book closed, so /bog opens it again"
-C.execute("for _, s in ipairs(ALL) do if s._template == 'UIPanelCloseButton' and VISIBLE(s) then s._scripts.OnClick(s) break end end")
+C.execute("ANIM() for _, s in ipairs(ALL) do if s._template == 'UIPanelCloseButton' and VISIBLE(s) then s._scripts.OnClick(s) break end end")
 assert not shown(), "the X closes the whole window"
 C.globals().SlashCmdList.BOOKOFGRUDGES(""); assert shown(), "after X, one /bog brings the book back"
 C.execute("""CommunitiesFrame = CreateFrame()

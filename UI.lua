@@ -342,11 +342,65 @@ Drag(art)
 local book = Tex(art, "Book", "BACKGROUND")
 book:SetAllPoints()
 book:SetTexCoord(0, 1627 / 2048, 0, 999 / 1024)
+local bar = Tex(art, "Book", "BORDER")
+bar:SetPoint("TOPLEFT", 437 / 1627 * W, 0)
+bar:SetSize(694 / 1627 * W, 56 / 999 * H)
+bar:SetTexCoord(1627 / 2048, 1, 0, 34 / 1024)
 local bannerText = Text(art, F.banner, 230, "CENTER")
 bannerText:SetJustifyV("MIDDLE")
 bannerText:SetPoint("CENTER", art, "TOPLEFT", MID, -19)
 bannerText:SetWordWrap(false)
 CloseButton(art):SetPoint("CENTER", art, "TOPLEFT", 946, -22)
+
+local SPINE = MID / W * 1627 / 2048
+local anim = CreateFrame("Frame", nil, frame)
+anim:SetAllPoints()
+anim:SetFrameLevel(frame:GetFrameLevel() + 5)
+anim:Hide()
+local under = Tex(anim, "Book", "BACKGROUND")
+under:SetPoint("TOPLEFT", MID, 0)
+under:SetSize(W - MID, H)
+under:SetTexCoord(SPINE, 1627 / 2048, 0, 999 / 1024)
+local lid = Tex(anim, "Cover")
+lid:SetPoint("TOPLEFT", MID, -26)
+lid:SetSize(476, 571)
+lid:SetTexCoord(0, 853 / 1024, 0, 1)
+local inner = Tex(anim, "Book")
+inner:SetPoint("TOPRIGHT", anim, "TOPLEFT", MID, 0)
+inner:SetSize(MID, H)
+inner:SetTexCoord(0, SPINE, 0, 999 / 1024)
+
+local function Fold(t, a, left)
+  local c, k = math.abs(math.cos(a)), 1 / (1 - .2 * math.sin(a))
+  local dx, dy = t:GetWidth() * (1 - c * k) * (left and 1 or -1), t:GetHeight() * (k - 1) / 2
+  t:SetVertexOffset(left and UPPER_LEFT_VERTEX or UPPER_RIGHT_VERTEX, dx, dy)
+  t:SetVertexOffset(left and LOWER_LEFT_VERTEX or LOWER_RIGHT_VERTEX, dx, -dy)
+end
+
+anim:SetScript("OnUpdate", function(self, e)
+  self.u = math.max(0, math.min(1.3, self.u + self.dir * e / .5))
+  local p = math.min(self.u, 1)
+  local a = math.pi * p * p * (3 - 2 * p)
+  lid:SetShown(a < math.pi / 2)
+  inner:SetShown(a >= math.pi / 2)
+  Fold(lid, a)
+  Fold(inner, a, true)
+  art:SetShown(self.u > 1)
+  art:SetAlpha(math.max(0, self.u - 1) / .3)
+  if self.u == 0 or self.u == 1.3 then
+    self:Hide()
+    UI.Show()
+  end
+end)
+anim:SetScript("OnHide", function() art:SetAlpha(1) end)
+frame:HookScript("OnHide", function() anim:Hide() end)
+
+local function Swing(dir)
+  anim.u, anim.dir = anim:IsShown() and anim.u or dir > 0 and 0 or 1.3, dir
+  cover:Hide()
+  anim:Show()
+end
+
 local clasp = CreateFrame("Button", nil, art)
 clasp:SetSize(86, 164)
 clasp:SetPoint("TOPLEFT", 888, -226)
@@ -357,7 +411,7 @@ claspGlow:SetColorTexture(1, .85, .4, .25)
 clasp:SetScript("OnClick", function()
   closed = true
   PlaySound(SOUNDKIT.IG_SPELLBOOK_CLOSE)
-  UI.Show()
+  Swing(-1)
 end)
 
 local pages, tabs = {}, {}
@@ -776,6 +830,7 @@ for i, t in ipairs(TABS) do
 end
 
 function UI.Show(i, id)
+  local swing = (i or id) and closed and (cover:IsVisible() or anim:IsVisible())
   if (i or id) and closed then
     closed = false
     PlaySound(SOUNDKIT.IG_SPELLBOOK_OPEN)
@@ -788,8 +843,11 @@ function UI.Show(i, id)
     form:Hide()
   end
   frame:Show()
-  cover:SetShown(closed)
-  art:SetShown(not closed)
+  if swing then Swing(1) end
+  if not anim:IsShown() then
+    cover:SetShown(closed)
+    art:SetShown(not closed)
+  end
   for k, p in ipairs(pages) do p:SetShown(k == tab) end
   for k, b in ipairs(tabs) do
     local row = b.row + (k == tab and 4 or 0)
